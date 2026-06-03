@@ -39,14 +39,22 @@ git clone https://github.com/martinfou/health-connect-export
 # Build & run sur Android 14+
 ```
 
-## API Endpoints (hermes-web)
+## API (hermes-web) ✅ Prêt
 
-Endpoint à créer côté hermes-web pour recevoir les exports :
+Le backend hermes-web a déjà :
 
-- `POST /api/health-connect/body` — Body measurements batch
-- `POST /api/health-connect/activity` — Activity data batch
+| Endpoint | Méthode | Description |
+|----------|---------|-------------|
+| `/api/health/import` | POST | Import générique (body + activity) — `VerifyHealthToken` middleware |
+| `/api/health/ping` | GET | Health check |
+| `/health` | GET | Dashboard web existant |
+| `/health/export-pdf` | GET | Export PDF |
 
-Formats définis dans [PRD data mapping](./PRD.md#data-mapping).
+**Tables DB existantes :** `health_connect_body`, `health_connect_activity`, `health_connect_blood_pressure`
+**Models :** `HealthConnectBody`, `HealthConnectActivity`
+**Parser :** `HealthConnectParser` (détection auto via `health_connect_` ou `hc_` prefix)
+
+Les API endpoints sont opérationnels — l'app Android n'a qu'à envoyer ses données.
 
 ## Prochaines étapes
 
